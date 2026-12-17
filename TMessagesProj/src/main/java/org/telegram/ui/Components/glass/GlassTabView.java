@@ -103,6 +103,22 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
         counter.setTextSize(dp(10));
     }
 
+    private boolean iconOnly;
+
+    public void setIconOnly(boolean enabled) {
+        if (iconOnly == enabled) {
+            return;
+        }
+        iconOnly = enabled;
+        textView.setVisibility(enabled ? GONE : VISIBLE);
+        setContentDescription(enabled ? textView.getText() : null);
+        View icon = backupImageView != null ? backupImageView : imageView;
+        LayoutParams iconParams = (LayoutParams) icon.getLayoutParams();
+        iconParams.gravity = enabled ? Gravity.CENTER : Gravity.CENTER_HORIZONTAL | Gravity.TOP;
+        iconParams.topMargin = enabled ? 0 : dp(backupImageView != null ? 5 : 4);
+        icon.setLayoutParams(iconParams);
+    }
+
     private boolean hasVisualWidth;
     private float visualWidth;
     public void setVisualWidth(float width) {
@@ -177,7 +193,7 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
 
             final float gap = dpf2(1.33f);
             final float cx = viewWidth / 2f + dpf2(11);
-            final float cy = dpf2(10);
+            final float cy = iconOnly ? getHeight() / 2f - dpf2(10) : dpf2(10);
             final float height = dpf2(16);
             final float width = Math.max(height, counter.getCurrentWidth() + dp(8));
             final float rOuter = dpf2(9.333f);

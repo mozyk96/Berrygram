@@ -29,6 +29,7 @@ import org.telegram.ui.Components.CubicBezierInterpolator;
 import org.telegram.ui.Components.ItemOptions;
 import org.telegram.ui.Components.blur3.drawable.BlurredBackgroundDrawable;
 import org.telegram.ui.Components.glass.GlassTabView;
+import org.telegram.ui.berrygram.BerrygramDesign;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -58,6 +59,14 @@ public class MainTabsLayout extends AnimatedLinearLayout implements ItemOptions.
     private static final int[] PASS_PADDINGS_DP = {16, 8, 4};
 
     private int maxWidthPx;
+    private boolean miniDock;
+
+    public void setMiniDock(boolean enabled) {
+        if (miniDock != enabled) {
+            miniDock = enabled;
+            requestLayout();
+        }
+    }
 
     public void setMaxWidth(int maxWidthPx) {
         if (this.maxWidthPx != maxWidthPx) {
@@ -77,10 +86,33 @@ public class MainTabsLayout extends AnimatedLinearLayout implements ItemOptions.
         }
 
         final int maxTotalWidthForTabs = width - getPaddingLeft() - getPaddingRight();
+        measureTabTexts(PASS_TEXT_SIZES_DP[0]);
+        final int visible = Math.max(1, visibleChildCount);
+        final boolean compact = miniDock && maxTotalWidthForTabs >= dp(BerrygramDesign.MIN_TOUCH_TARGET_DP) * visible;
+        for (int i = 0; i < getChildCount(); i++) {
+            if (getChildAt(i) instanceof GlassTabView) {
+                ((GlassTabView) getChildAt(i)).setIconOnly(compact);
+            }
+        }
+        if (compact) {
+            final int tabWidth = Math.min(dp(BerrygramDesign.COMPACT_TAB_WIDTH_DP), maxTotalWidthForTabs / visible);
+            int left = 0;
+            for (int i = 0; i < getChildCount(); i++) {
+                final View child = getChildAt(i);
+                tabsWidth[i] = isViewVisible(child) ? tabWidth : 0;
+                tabsLeftPos[i] = left;
+                left += tabsWidth[i];
+                child.measure(MeasureSpec.makeMeasureSpec(tabsWidth[i], MeasureSpec.EXACTLY),
+                        MeasureSpec.makeMeasureSpec(tabHeight, MeasureSpec.EXACTLY));
+            }
+            setMeasuredDimension(left + getPaddingLeft() + getPaddingRight(), height);
+            calculateTotalSizesAfterMeasure();
+            return;
+        }
         final int minTotalWidthForTabs = Math.min(dp(320), maxTotalWidthForTabs);
 
         int chosenPass = PASS_TEXT_SIZES_DP.length - 1;
-        float lastMeasuredTextSize = -1;
+        float lastMeasuredTextSize = PASS_TEXT_SIZES_DP[0];
         for (int pass = 0; pass < PASS_TEXT_SIZES_DP.length; pass++) {
             if (PASS_TEXT_SIZES_DP[pass] != lastMeasuredTextSize) {
                 measureTabTexts(PASS_TEXT_SIZES_DP[pass]);

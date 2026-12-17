@@ -12175,4 +12175,12 @@
     <string name="AdsInfoCompactLaunchTitle">Easy to Launch</string>
     <string name="AdsInfoCompactLaunchText">Anyone can launch ads — even with minimal budgets.</string>
     <string name="AdsInfoCompactButton">Launch your Ad</string>
+    <string name="BerrygramIntroDisclosure">An unofficial messaging app that uses the Telegram API.</string>
+    <string name="BerrygramAppearance">Appearance</string>
+    <string name="BerrygramMiniDock">Mini Dock</string>
+    <string name="BerrygramMiniDockDescription">Show icons only in the bottom navigation.</string>
+    <string name="BerrygramThemesAndWallpapers">Themes and wallpapers</string>
+    <string name="BerrygramMessages">Messages</string>
+    <string name="BerrygramMissingApiCredentials">This build needs BerryGram API credentials before you can sign in.</string>
+    <string name="BerrygramAppName" translatable="false">BerryGram</string>
 </resources>

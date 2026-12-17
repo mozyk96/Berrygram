@@ -276,4 +276,11 @@
     <string name="RemindTodayAt">\'Нагадати сьогодні,\' HH:mm</string>
     <string name="RemindDayAt">\'Нагадати\' d MMM\',\' HH:mm</string>
     <string name="RemindDayYearAt">\'Нагадати\' d MMM yyyy\',\' HH:mm</string>
+    <string name="BerrygramIntroDisclosure">Неофіційний застосунок для обміну повідомленнями, що використовує Telegram API.</string>
+    <string name="BerrygramAppearance">Оформлення</string>
+    <string name="BerrygramMiniDock">Мініпанель</string>
+    <string name="BerrygramMiniDockDescription">Показувати лише значки на нижній панелі навігації.</string>
+    <string name="BerrygramThemesAndWallpapers">Теми й шпалери</string>
+    <string name="BerrygramMessages">Повідомлення</string>
+    <string name="BerrygramMissingApiCredentials">Для входу в цій збірці потрібні облікові дані BerryGram API.</string>
 </resources>

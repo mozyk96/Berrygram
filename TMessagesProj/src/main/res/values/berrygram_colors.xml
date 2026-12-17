@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="berrygram_brand_red">#AA2143</color>
+    <color name="berrygram_brand_clay">#864337</color>
+    <color name="berrygram_brand_teal">#1E6264</color>
+    <color name="berrygram_brand_plum">#604070</color>
+    <color name="berrygram_brand_ultramarine">#384E86</color>
+    <color name="berrygram_brand_graphite">#272530</color>
+</resources>
