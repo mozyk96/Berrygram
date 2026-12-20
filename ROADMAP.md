@@ -7,10 +7,18 @@ BerryGram is a new, unofficial Android Telegram client. Its release history begi
 | Milestone | Tasks | Exit criteria |
 | --- | --- | --- |
 | `1.0.0-beta.1` · Native foundation and reference UI | BG-01, BG-02, BG-03, BG-04 | Build and install the exact upstream baseline and the separate BerryGram application. Verify API 33 minimum, independent app identity, launcher assets and intro disclosure, then render and interact with the real chat list, Messages navigation and Mini Dock, conversation and composer, Settings and Appearance, theme and font selection, buttons, switches, sliders, dialogs and menus. Collect comparable baseline measurements where hardware permits. Present the screens for approval before broad propagation. |
+| `1.0.0-beta.2` · Onboarding fixes | BG-02, BG-04 | Center the BerryGram mark and align the welcome artwork, copy and controls on regular and compact windows. Verify the arm64-v8a candidate and its upgrade metadata. With BerryGram-owned API inputs, validate phone sign-in and server-mediated registration using authorized test access. |
 | Feature beta · Appearance and communication | BG-05, BG-06, BG-07, BG-08, BG-09 | Ship the approved design as coherent navigation, chat, settings and communication flows. Exercise materials, motion, themes, fonts and media in real screens. Complete documented Android 16 compatibility checks and physical-device camera comparison. |
 | Feature integration beta · Privacy and delivery | BG-10, BG-11, BG-12, BG-13 | Verify approved legacy groups end to end, including account boundaries, protected content and lifecycle. Exercise both update channels, signer and artifact rejection, and a data-preserving upgrade. An integration beta is a gate and need not be a separate version if the feature beta meets it. |
 | `1.0.0-rc.N` · Stabilization | BG-14, BG-15 | Close release-blocking regressions, test authentication, messaging, notifications and Mini Apps with authorized test accounts, compare physical-device results and check release APK identity and corresponding source. Feature scope freezes at RC. |
 | `1.0.0` · Stable | BG-15 | All required feature groups and gates pass, verified screenshots and performance evidence are current, source and license notices are ready, and release authorization is explicit. |
+
+## Development machine stability
+
+- Run one resource-intensive build or test workload at a time. Keep the Android emulator off while compiling or running other heavy workloads. Use incremental builds and retain valid build outputs and downloads.
+- Start with at most four Gradle workers and four native compilation jobs. Disable parallel Gradle project execution and cap nested CMake, Ninja, Cargo and Make work explicitly. Check aggregate concurrency across native tasks. Use conservative JVM heap limits based on available RAM and lower CPU and I/O scheduling priority for heavy jobs where supported.
+- Sample available RAM, swap activity, CPU load and memory pressure before and during heavy work. Aim to keep at least 3 GiB of system memory available. Reduce concurrency or safely stop the build on sustained pressure, excessive swap or severe desktop slowdown. Increase parallelism only after monitoring demonstrates sufficient headroom.
+- Keep resource controls local to the build. Leave global settings, swap configuration, kernel settings and unrelated processes alone. Record build outcomes and meaningful checkpoints in [PROGRESS.md](PROGRESS.md) so interrupted work can resume incrementally.
 
 ## Foundation and design
 

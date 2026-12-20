@@ -30,6 +30,10 @@ def keyPasswordValue = providers.environmentVariable('BERRYGRAM_KEY_PASSWORD').o
 def releaseKey = signingPath ? new File(signingPath) : null
 def hasReleaseSigning = releaseKey?.isAbsolute() && releaseKey.isFile() && signingAlias && storePasswordValue && keyPasswordValue
 
+def supportedAbis = ['armeabi-v7a', 'arm64-v8a', 'x86', 'x86_64']
+def injectedAbi = providers.gradleProperty('android.injected.build.abi').orNull
+def buildOnlyTargetAbi = providers.gradleProperty('android.buildOnlyTargetAbi').getOrElse('false').toBoolean()
+
 def firebaseConfig = file('google-services.json')
 if (firebaseConfig.isFile()) {
     apply plugin: 'com.google.gms.google-services'
@@ -111,7 +115,7 @@ android {
     productFlavors {
         afat {
             ndk {
-                abiFilters "armeabi-v7a", "arm64-v8a", "x86", "x86_64"
+                abiFilters(*supportedAbis)
             }
             sourceSets.standalone {
                 manifest.srcFile '../TMessagesProj/config/release/AndroidManifest_standalone.xml'
@@ -158,6 +162,14 @@ telegramApp {
 androidComponents {
     beforeVariants(selector().withBuildType('release')) { variant ->
         variant.enable = false
+    }
+
+    if (buildOnlyTargetAbi && supportedAbis.contains(injectedAbi)) {
+        // AGP restricts CMake to the injected ABI, but still collects dependency JNI libraries.
+        def otherAbiLibraries = (supportedAbis - injectedAbi).collect { "**/${it}/**" }
+        onVariants(selector().withBuildType('debug')) { variant ->
+            variant.packaging.jniLibs.excludes.addAll(otherAbiLibraries)
+        }
     }
 }
 

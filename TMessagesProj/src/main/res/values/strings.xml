@@ -12181,6 +12181,7 @@
     <string name="BerrygramMiniDockDescription">Show icons only in the bottom navigation.</string>
     <string name="BerrygramThemesAndWallpapers">Themes and wallpapers</string>
     <string name="BerrygramMessages">Messages</string>
-    <string name="BerrygramMissingApiCredentials">This build needs BerryGram API credentials before you can sign in.</string>
+    <string name="BerrygramMissingApiCredentials">Sign-in is unavailable in this build. Rebuild BerryGram with its Telegram API ID and hash.</string>
+    <string name="BerrygramSignupUnavailable">Telegram did not allow registration for this number in BerryGram. Create your account in the official Telegram app, then sign in to BerryGram.</string>
     <string name="BerrygramAppName" translatable="false">BerryGram</string>
 </resources>

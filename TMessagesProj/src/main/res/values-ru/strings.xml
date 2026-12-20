@@ -269,5 +269,6 @@
     <string name="BerrygramMiniDockDescription">Показывать только значки на нижней панели навигации.</string>
     <string name="BerrygramThemesAndWallpapers">Темы и обои</string>
     <string name="BerrygramMessages">Сообщения</string>
-    <string name="BerrygramMissingApiCredentials">Для входа в этой сборке нужны учётные данные BerryGram API.</string>
+    <string name="BerrygramMissingApiCredentials">Вход в этой сборке недоступен. Соберите BerryGram со своими API ID и хешем Telegram.</string>
+    <string name="BerrygramSignupUnavailable">Telegram не разрешил зарегистрировать этот номер в BerryGram. Создайте аккаунт в официальном приложении Telegram, затем войдите в BerryGram.</string>
 </resources>
